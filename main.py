@@ -101,7 +101,13 @@ class SmartScan:
 
         self.current_image = ip.enhance_image(self.original_image)
         self.show_preview(self.current_image)
-
+    # helper method, to show current image
+    def show_preview(self, image):
+        small = ip.resize_for_preview(image)       
+        rgb = ip.to_rgb(small)                     
+        pil_image = Image.fromarray(rgb)           
+        self.photo = ImageTk.PhotoImage(pil_image) 
+        self.image_label.config(image=self.photo, text="", width=0, height=0)
 
 
 
