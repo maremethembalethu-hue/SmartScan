@@ -4,6 +4,8 @@ from tkinter import filedialog, messagebox
 from PIL import Image, ImageTk
 
 from modules import image_processing as ip
+from modules.text_extraction import extract_text
+from modules.file_manager import save_text
 
 
 class SmartScan:
@@ -101,6 +103,7 @@ class SmartScan:
 
         self.current_image = ip.enhance_image(self.original_image)
         self.show_preview(self.current_image)
+    
     # helper method, to show current image
     def show_preview(self, image):
         small = ip.resize_for_preview(image)       
@@ -108,6 +111,10 @@ class SmartScan:
         pil_image = Image.fromarray(rgb)           
         self.photo = ImageTk.PhotoImage(pil_image) 
         self.image_label.config(image=self.photo, text="", width=0, height=0)
+    
+    def update_word_count(self):
+        text = self.text_box.get("1.0", tk.END)
+        self.word_label.config(text=f"Words: {len(text.split())}")
 
 
 
