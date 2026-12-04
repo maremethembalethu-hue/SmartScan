@@ -120,7 +120,11 @@ class SmartScan:
 
         if text == "":
             messagebox.showinfo("No text", "No text was found. Try 'Enhance Image' first.")
-
+    def copy_text(self):
+        text = self.text_box.get("1.0", tk.END).strip()
+        self.root.clipboard_clear()
+        self.root.clipboard_append(text)
+        messagebox.showinfo("Copied", "Text copied to clipboard.")
     # helper method, to show current image
     def show_preview(self, image):
         small = ip.resize_for_preview(image)       
