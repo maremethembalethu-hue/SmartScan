@@ -2,6 +2,9 @@
 
 SmartScan is a beginner-friendly desktop application that extracts text from images. It is built with **Python, Tkinter, OpenCV and Tesseract OCR**, and was designed as a simple first project for learning the basics of computer vision.
 
+![SmartScan screenshot](assets/screenshot.png)
+ 
+*SmartScan reading text from a terminal screenshot.*
 ---
 
 ## Features
