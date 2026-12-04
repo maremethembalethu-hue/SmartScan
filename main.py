@@ -125,6 +125,18 @@ class SmartScan:
         self.root.clipboard_clear()
         self.root.clipboard_append(text)
         messagebox.showinfo("Copied", "Text copied to clipboard.")
+        
+    def save(self):
+        text = self.text_box.get("1.0", tk.END).strip()
+        if text == "":
+            messagebox.showwarning("Nothing to save", "There is no text to save.")
+            return
+
+        path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("Text file", "*.txt")])
+        if path:
+            save_text(text, path)
+            messagebox.showinfo("Saved", "Text saved successfully.")
+            
     # helper method, to show current image
     def show_preview(self, image):
         small = ip.resize_for_preview(image)       
