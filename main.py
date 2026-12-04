@@ -94,7 +94,13 @@ class SmartScan:
         self.original_image = image
         self.current_image = image
         self.show_preview(image)
+    def enhance(self):
+        if self.original_image is None:
+            messagebox.showwarning("No image", "Please upload an image first.")
+            return
 
+        self.current_image = ip.enhance_image(self.original_image)
+        self.show_preview(self.current_image)
 
 
 
