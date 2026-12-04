@@ -66,6 +66,15 @@ class SmartScan:
 
         self.word_label = tk.Label(self.root, text="Words: 0")
         self.word_label.pack()
+        
+        # Actions
+        tk.Label(self.root, text="3. Actions", font=("Arial", 13, "bold")).pack(pady=(10, 0))
+
+        frame3 = tk.Frame(self.root)
+        frame3.pack(pady=10)
+        tk.Button(frame3, text="Copy Text", width=12, command=self.copy_text).pack(side="left", padx=5)
+        tk.Button(frame3, text="Save Text", width=12, command=self.save).pack(side="left", padx=5)
+        tk.Button(frame3, text="Clear", width=12, command=self.clear).pack(side="left", padx=5)
 
         
 
