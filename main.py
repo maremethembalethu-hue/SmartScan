@@ -137,6 +137,14 @@ class SmartScan:
             save_text(text, path)
             messagebox.showinfo("Saved", "Text saved successfully.")
             
+    def clear(self):
+        self.original_image = None
+        self.current_image = None
+        self.photo = None
+        self.image_label.config(image="", text="No image selected", width=60, height=15)
+        self.text_box.delete("1.0", tk.END)
+        self.update_word_count()
+
     # helper method, to show current image
     def show_preview(self, image):
         small = ip.resize_for_preview(image)       
