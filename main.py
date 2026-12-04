@@ -76,8 +76,23 @@ class SmartScan:
         tk.Button(frame3, text="Save Text", width=12, command=self.save).pack(side="left", padx=5)
         tk.Button(frame3, text="Clear", width=12, command=self.clear).pack(side="left", padx=5)
 
-        
+    
+    def upload_image(self):
+        path = filedialog.askopenfilename(
+            title="Choose an image",
+            filetypes=[("Images", "*.jpg *.jpeg *.png")],
+        )
+        if not path:          # user pressed Cancel
+            return
 
+        image = ip.load_image(path)
+        if image is None:
+            messagebox.showerror("Error", "Could not open that image.")
+            return
+
+        self.original_image = image
+        self.current_image = image
+        self.show_preview(image)
 
 
 
