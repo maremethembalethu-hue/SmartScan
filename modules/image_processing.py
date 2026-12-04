@@ -24,3 +24,19 @@ def enhance_image(image):
     _, binary = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 
     return binary
+
+def to_rgb(image):
+
+    # Convert an OpenCV image to RGB so Pillow/Tkinter can display it.
+    if len(image.shape) == 2:  # grayscale image has only 2 dimensions
+        return cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+
+def resize_for_preview(image, max_width=450, max_height=350):
+    
+    # Shrink the image to fit the preview box, keeping the aspect ratio.
+    height, width = image.shape[:2]
+    scale = min(max_width / width, max_height / height, 1)  # never enlarge
+    new_size = (int(width * scale), int(height * scale))
+    return cv2.resize(image, new_size, interpolation=cv2.INTER_AREA)
