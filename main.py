@@ -31,6 +31,41 @@ class SmartScan:
 
         self.image_label = tk.Label(self.root, text="No image selected", bg="#dddddd", width=60, height=15)
         self.image_label.pack(pady=5)
+        
+        tk.Label(self.root, text="2. Extracted Text", font=("Arial", 13, "bold")).pack(pady=(10, 0))
+
+        tk.Button(self.root, text="Extract Text", width=20, command=self.extract).pack(pady=5)
+
+        text_frame = tk.Frame(self.root)
+        text_frame.pack(padx=10, pady=5, fill="both", expand=True)
+        scrollbar = tk.Scrollbar(text_frame)
+        scrollbar.pack(side="right", fill="y")
+        self.text_box = tk.Text(text_frame, height=10, wrap="word", yscrollcommand=scrollbar.set)
+        self.text_box.pack(side="left", fill="both", expand=True)
+        scrollbar.config(command=self.text_box.yview)
+        # Update the word count every time a key is released (so editing updates it too)
+        self.text_box.bind("<KeyRelease>", lambda event: self.update_word_count())
+
+        self.word_label = tk.Label(self.root, text="Words: 0")
+        self.word_label.pack()
+        
+        # Text 
+        tk.Label(self.root, text="2. Extracted Text", font=("Arial", 13, "bold")).pack(pady=(10, 0))
+
+        tk.Button(self.root, text="Extract Text", width=20, command=self.extract).pack(pady=5)
+
+        text_frame = tk.Frame(self.root)
+        text_frame.pack(padx=10, pady=5, fill="both", expand=True)
+        scrollbar = tk.Scrollbar(text_frame)
+        scrollbar.pack(side="right", fill="y")
+        self.text_box = tk.Text(text_frame, height=10, wrap="word", yscrollcommand=scrollbar.set)
+        self.text_box.pack(side="left", fill="both", expand=True)
+        scrollbar.config(command=self.text_box.yview)
+        # Update the word count every time a key is released
+        self.text_box.bind("<KeyRelease>", lambda event: self.update_word_count())
+
+        self.word_label = tk.Label(self.root, text="Words: 0")
+        self.word_label.pack()
 
         
 
