@@ -103,7 +103,24 @@ class SmartScan:
 
         self.current_image = ip.enhance_image(self.original_image)
         self.show_preview(self.current_image)
-    
+    def extract(self):
+        if self.current_image is None:
+            messagebox.showwarning("No image", "Please upload an image first.")
+            return
+
+        try:
+            text = extract_text(self.current_image)
+        except Exception as error:
+            messagebox.showerror("OCR error", f"Could not run Tesseract.\n\n{error}")
+            return
+
+        self.text_box.delete("1.0", tk.END)     # clear old text
+        self.text_box.insert("1.0", text)       # insert new text
+        self.update_word_count()
+
+        if text == "":
+            messagebox.showinfo("No text", "No text was found. Try 'Enhance Image' first.")
+
     # helper method, to show current image
     def show_preview(self, image):
         small = ip.resize_for_preview(image)       
